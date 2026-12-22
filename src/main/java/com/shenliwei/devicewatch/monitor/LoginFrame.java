@@ -151,8 +151,10 @@ final class LoginFrame extends JFrame {
             properties.load(input);
             hostField.setText(defaultHost(config, properties));
             portField.setText(Integer.toString(defaultPort(config, properties)));
-            usernameField.setText(properties.getProperty("monitor.username", "").trim());
-            passwordField.setText(properties.getProperty("monitor.password", "").trim());
+            if ("1".equals(System.getenv("DEVICE_MONITOR_DEMO"))) {
+                usernameField.setText(properties.getProperty("monitor.username", "").trim());
+                passwordField.setText(properties.getProperty("monitor.password", "").trim());
+            }
             messageLabel.setText("");
         } catch (IOException exception) {
             messageLabel.setText("默认配置读取失败");

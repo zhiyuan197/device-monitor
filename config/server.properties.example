@@ -18,7 +18,8 @@ data.retentionDays=30
 server.tls.enabled=false
 server.tls.port=5051
 server.tls.keystore=config/tls/server-keystore.p12
-server.tls.keystorePassword=device-monitor-demo
+# Set your own keystore password; do not reuse a shared/demo value.
+server.tls.keystorePassword=CHANGE_ME
 server.tls.truststore=config/tls/client-truststore.p12
-server.tls.truststorePassword=device-monitor-demo
+server.tls.truststorePassword=CHANGE_ME
 

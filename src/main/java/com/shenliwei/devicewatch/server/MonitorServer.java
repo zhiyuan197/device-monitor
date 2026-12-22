@@ -391,6 +391,12 @@ public final class MonitorServer implements AutoCloseable {
             }
 
             if (!authenticated) {
+                // Slow down credential guessing across reconnects.
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                }
                 session.authAttempts++;
                 LOGGER.warning(() -> "Authentication failed for role="
                         + role
